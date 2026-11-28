@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive virtual lab for learning and experimenting with Ohm's Law.">
+  <title>Ohm's Law Virtual Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Ohm's Law Lab home"><span class="brand-icon">Ω</span> CIRCUIT<span class="brand-light">LAB</span></a>
+    <span class="top-tag">VIRTUAL PHYSICS LAB</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">ELECTRICITY · EXPERIMENT 01</p>
+      <h1>Ohm's Law <span>Virtual Lab</span></h1>
+      <p class="subtitle">Build a simple circuit, change the voltage and resistance, and observe how current responds.</p>
+    </section>
+
+    <section class="formula-card" aria-label="Ohm's law formula">
+      <div>
+        <p class="eyebrow">THE RELATIONSHIP</p>
+        <div class="formula">V = I × R</div>
+        <p class="formula-note">Voltage = Current × Resistance</p>
+      </div>
+      <div class="formula-symbol">Ω</div>
+    </section>
+
+    <section class="lab-grid">
+      <div class="panel controls-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">CONTROL PANEL</p><h2>Set your circuit</h2></div>
+          <button class="reset-btn" id="resetBtn" type="button">↺ Reset</button>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><label for="voltage">Voltage <span class="unit">(V)</span></label><output id="voltageOut">12 V</output></div>
+          <input id="voltage" type="range" min="0" max="24" step="1" value="12">
+          <div class="range-labels"><span>0 V</span><span>24 V</span></div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><label for="resistance">Resistance <span class="unit">(Ω)</span></label><output id="resistanceOut">6 Ω</output></div>
+          <input id="resistance" type="range" min="1" max="24" step="1" value="6">
+          <div class="range-labels"><span>1 Ω</span><span>24 Ω</span></div>
+        </div>
+
+        <div class="current-result">
+          <p class="eyebrow">CALCULATED CURRENT</p>
+          <div class="current-value"><span id="currentOut">2.00</span><small>A</small></div>
+          <p class="result-caption">Current flowing through the circuit</p>
+        </div>
+        <p class="hint">Try increasing resistance while keeping voltage constant. What happens to current?</p>
+      </div>
+
+      <div class="panel circuit-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">LIVE SIMULATION</p><h2>Your circuit</h2></div>
+          <span class="live-pill"><span></span> LIVE</span>
+        </div>
+        <div class="circuit-wrap">
+          <svg id="circuit" viewBox="0 0 620 310" role="img" aria-label="A battery connected in a closed circuit to a resistor and an ammeter">
+            <defs>
+              <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#43d9b0" stroke-width="1.2"/></marker>
+            </defs>
+            <path class="wire" d="M150 70 H470 V235 H150 V70"/>
+            <path class="wire" d="M150 70 H245 M375 70 H470"/>
+            <path class="wire" d="M150 235 H245 M375 235 H470"/>
+            <path class="wire" d="M150 70 V125 M150 180 V235"/>
+            <path class="wire" d="M470 70 V125 M470 180 V235"/>
+            <g class="battery">
+              <line x1="130" y1="133" x2="170" y2="133" stroke="#f6c76b" stroke-width="5" stroke-linecap="round"/>
+              <line x1="138" y1="169" x2="162" y2="169" stroke="#f6c76b" stroke-width="5" stroke-linecap="round"/>
+              <text x="112" y="125" class="component-label">+</text>
+              <text x="112" y="177" class="component-label">−</text>
+              <text x="150" y="205" text-anchor="middle" class="small-label">BATTERY</text>
+            </g>
+            <g class="resistor">
+              <rect x="245" y="51" width="130" height="38" rx="7" class="resistor-body"/>
+              <path d="M255 70 l12 -10 12 20 12 -20 12 20 12 -20 12 20 12 -10" class="resistor-zig"/>
+              <text x="310" y="38" text-anchor="middle" class="small-label">RESISTOR</text>
+            </g>
+            <g class="ammeter">
+              <circle cx="310" cy="235" r="25" class="meter-circle"/>
+              <text x="310" y="241" text-anchor="middle" class="meter-text">A</text>
+              <text x="310" y="281" text-anchor="middle" class="small-label">AMMETER</text>
+            </g>
+            <path id="flowArrow" d="M195 70 H225" class="flow-arrow" marker-end="url(#arrow)"/>
+            <text x="310" y="145" text-anchor="middle" class="circuit-status" id="circuitStatus">CIRCUIT CLOSED</text>
+            <text x="310" y="165" text-anchor="middle" class="small-label" id="flowLabel">Current: 2.00 A</text>
+          </svg>
+        </div>
+        <div class="readings">
+          <div><span>VOLTAGE</span><strong id="readV">12 V</strong></div>
+          <div><span>RESISTANCE</span><strong id="readR">6 Ω</strong></div>
+          <div><span>CURRENT</span><strong id="readI">2.00 A</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel observation-panel">
+      <div class="panel-heading"><div><p class="eyebrow">UNDERSTAND THE RESULT</p><h2>Experiment observations</h2></div></div>
+      <div class="observation-grid">
+        <article><span class="observation-icon">↗</span><h3>Voltage increases</h3><p>With resistance unchanged, current increases in the same proportion as voltage.</p></article>
+        <article><span class="observation-icon">Ω</span><h3>Resistance increases</h3><p>With voltage unchanged, current decreases as resistance increases.</p></article>
+        <article><span class="observation-icon">＝</span><h3>Ohm's Law</h3><p>For an ohmic conductor at constant temperature, voltage is proportional to current.</p></article>
+      </div>
+      <div class="calculation" aria-live="polite">
+        <strong>Live calculation</strong>
+        <code id="calculationText">I = V ÷ R = 12 ÷ 6 = 2.00 A</code>
+      </div>
+    </section>
+
+    <section class="panel challenge-panel">
+      <p class="eyebrow">QUICK CHECK</p>
+      <h2>Test your understanding</h2>
+      <p>If the voltage stays at 12 V and resistance is doubled from 6 Ω to 12 Ω, what happens to the current?</p>
+      <div class="quiz-options" id="quizOptions">
+        <button type="button" data-answer="a">It doubles</button>
+        <button type="button" data-answer="b">It becomes half</button>
+        <button type="button" data-answer="c">It stays the same</button>
+      </div>
+      <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+    </section>
+
+    <footer><span> CIRCUITLAB · OHM'S LAW VIRTUAL EXPERIMENT</span><span>Made for learning ⚡</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
